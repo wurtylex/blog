@@ -2,12 +2,14 @@
 import { getImage } from 'astro:assets';
 import turtle from '../assets/classic.png';
 
+const { title = "Wurtle's Blog" } = Astro.props;
 const favicon = await getImage({ src: turtle, width: 64, format: 'png' });
 ---
 
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <title>{title}</title>
     <meta name="viewport" content="width=device-width" />
     <meta name="author" content="wurtylex" />
     <meta name="copyright" content="wurtylex" />
