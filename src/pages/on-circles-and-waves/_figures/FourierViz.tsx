@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 
+const MAX_TERMS = 11;
+// Reserve space for every arm at full extension, even as the slider changes.
+const MAX_REACH = Array.from({ length: MAX_TERMS }, (_, i) => 4 / (Math.PI * (2 * i + 1)))
+  .reduce((sum, radius) => sum + radius, 0);
+
 export default function FourierViz() {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
@@ -47,7 +52,7 @@ export default function FourierViz() {
     const CY = H / 2;
     const WAVE_X_START = W * (280 / 560);
     const WAVE_WIDTH = W - WAVE_X_START;
-    const BASE_RADIUS = W * (80 / 560);
+    const BASE_RADIUS = (0.9 * Math.min(CX, CY)) / MAX_REACH;
 
     const dpr = window.devicePixelRatio || 1;
     canvas.width = W * dpr;
@@ -181,7 +186,7 @@ export default function FourierViz() {
           <span style={{ color: 'inherit', opacity: 0.7 }}>Terms:</span>
           <input
             type="range"
-            min={1} max={11} step={1}
+            min={1} max={MAX_TERMS} step={1}
             value={terms}
             onChange={e => setTerms(Number(e.target.value))}
             style={{ width: '120px', accentColor: '#e8956d' }}

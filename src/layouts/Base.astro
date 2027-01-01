@@ -1,18 +1,18 @@
 ---
-const { title, description = "Notes on math, code, and other curiosities." } = Astro.props;
+import { getImage } from 'astro:assets';
+import turtle from '../assets/classic.png';
+
+const favicon = await getImage({ src: turtle, width: 64, format: 'png' });
 ---
+
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
     <meta name="author" content="wurtylex" />
     <meta name="copyright" content="wurtylex" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <link rel="icon" type="image/png" href="/32by32.png" />
+    <link rel="icon" type="image/png" href={favicon.src} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
@@ -33,7 +33,7 @@ const { title, description = "Notes on math, code, and other curiosities." } = A
     </button>
     <slot />
     <footer class="site-footer">
-      <p>© {new Date().getFullYear()} wurtylex · Built with <a href="https://astro.build">Astro</a></p>
+      <p>© {new Date().getFullYear()} wurtylex</p>
     </footer>
     <script is:inline>
       document.addEventListener('DOMContentLoaded', () => {

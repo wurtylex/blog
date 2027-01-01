@@ -13,7 +13,7 @@ const entries = Object.entries(refs);
           {r.author} ({r.year}). <em>{r.title}</em>
           {r.journal && `. ${r.journal}`}
           {r.volume && `, ${r.volume}`}
-          {r.pages && `, pp. ${r.pages}`}
+          {r.pages && <>, <span class="nowrap">pp. {r.pages}</span></>}
           {r.publisher && `. ${r.publisher}`}.
         </td>
       </tr>

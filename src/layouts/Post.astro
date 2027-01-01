@@ -23,15 +23,13 @@ const isRevised = updatedDate && updatedDate !== pubDate;
     {frontmatter.description && <p class="subtitle">{frontmatter.description}</p>}
 
     <p class="post-meta">
-      Published <time datetime={pubDate}>{pubDate}</time>
+      <span>Published <time datetime={pubDate}>{pubDate}</time></span>
       {isRevised && (
-        <>
-          &nbsp;·&nbsp; Updated <time datetime={updatedDate}>{updatedDate}</time>
-        </>
+        <span>Updated <time datetime={updatedDate}>{updatedDate}</time></span>
       )}
     </p>
 
-    <section>
+    <section class="post-content">
       <slot />
     </section>
   </article>

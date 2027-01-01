@@ -1,9 +1,118 @@
-body {
-  padding: 1rem;
+/* Keep Tufte's 15px scale at the default browser font size. */
+html {
+  font-size: 93.75%;
 }
 
-article > h1 {
+body {
+  --measure: 40rem;
+  --page-width: var(--measure);
+  position: relative;
+  width: 87.5%;
+  /* Tufte's notes extend 60% of the text width into the margin. */
+  max-width: calc(1.6 * var(--measure));
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Keep the same left edge when navigating to a post with sidenotes. */
+article,
+.site-footer {
+  max-width: var(--page-width);
+}
+
+article,
+article > section {
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.3rem, 1.8rem + 2.5vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.post-content {
+  --body-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.4rem);
+  display: flow-root;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* Reserve the right margin only when a post uses Tufte's floating notes. */
+@media (width > 760px) {
+  body:has(.sidenote, .marginnote) {
+    --page-width: none;
+  }
+
+  .post-content:has(.sidenote, .marginnote) {
+    width: 62.5%;
+  }
+}
+
+/* The section now sets the reading width for all of its children. */
+.post-content > :is(p, footer, table, dl, ol, ul, hr),
+.post-content blockquote > :is(p, footer) {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.post-content figure {
+  max-width: 100%;
+}
+
+.post-content :is(p, dl, ol, ul, blockquote) {
+  font-size: var(--body-size);
+  line-height: 1.5;
+  margin-block: 1em;
+  text-wrap: pretty;
+}
+
+.post-content > :is(ol, ul) {
+  padding-inline-start: 1.5em;
+}
+
+.post-content blockquote {
+  margin-inline: 1.5em 0;
+}
+
+.post-content li + li {
+  margin-top: 0.5em;
+}
+
+.post-content > :is(h2, h3) {
+  margin-block: clamp(2.25rem, 4vw, 3rem) 1rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.post-content > h2 {
+  font-size: clamp(1.8rem, 1.5rem + 1vw, 2.2rem);
+}
+
+.post-content > h3 {
+  font-size: clamp(1.45rem, 1.3rem + 0.55vw, 1.7rem);
+}
+
+.post-content > :is(h2, h3) + :is(p, dl, ol, ul) {
   margin-top: 0;
+}
+
+.post-content > :first-child {
+  margin-top: 0;
+}
+
+.post-content > :last-child {
+  margin-bottom: 0;
+}
+
+.post-content sup {
+  line-height: 0;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 code {
