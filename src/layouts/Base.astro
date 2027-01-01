@@ -1,6 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import turtle from '../assets/classic.png';
+import { aoeYear } from '../lib/aoe';
 
 const { title = "Wurtle's Blog" } = Astro.props;
 const favicon = await getImage({ src: turtle, width: 64, format: 'png' });
@@ -35,8 +36,15 @@ const favicon = await getImage({ src: turtle, width: 64, format: 'png' });
     </button>
     <slot />
     <footer class="site-footer">
-      <p>© {new Date().getFullYear()} wurtylex</p>
+      <p>© <span id="copyright-year">{aoeYear.format()}</span> wurtylex</p>
     </footer>
+    <script>
+      import { aoeYear } from '../lib/aoe';
+
+      // Refresh the static build's year when a page loads after New Year.
+      const year = document.getElementById('copyright-year');
+      if (year) year.textContent = aoeYear.format();
+    </script>
     <script is:inline>
       document.addEventListener('DOMContentLoaded', () => {
         const toggle = document.getElementById('theme-toggle');
